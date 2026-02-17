@@ -1,0 +1,187 @@
+/* ============================================================
+   NESTLÉ INDIA — GLOBAL STYLES
+   Base styles, CSS variables, and utility overrides
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS CUSTOM PROPERTIES ──────────────────────────────── */
+:root {
+  /* Brand palette */
+  --cream:         #FAF7F2;
+  --cream-dark:    #F2EDE4;
+  --red:           #D42B2B;
+  --red-muted:     #B82525;
+  --red-light:     #FCEAEA;
+  --green:         #2E6B4E;
+  --green-muted:   #3D8B64;
+  --green-light:   #EBF5EF;
+  --brown:         #7C5228;
+  --brown-light:   #F5EEE6;
+  --gold:          #C5922A;
+  --gold-light:    #FBF4E8;
+  --charcoal:      #1E1E1E;
+  --ink:           #2D2D2D;
+  --mist:          #6B7280;
+  --cloud:         #E8E4DF;
+
+  /* Typography */
+  --font-display:  "Playfair Display", Georgia, serif;
+  --font-body:     "DM Sans", system-ui, sans-serif;
+  --font-mono:     "DM Mono", monospace;
+
+  /* Easing */
+  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth:   cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── BASE RESET ─────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream text-ink antialiased;
+    font-family: var(--font-body);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* Headings use display font */
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+
+  /* Focus styles for accessibility */
+  :focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--cloud); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--mist); }
+
+  /* Selection color */
+  ::selection {
+    background: var(--red-light);
+    color: var(--red);
+  }
+}
+
+/* ── COMPONENT UTILITIES ────────────────────────────────── */
+@layer components {
+  /* Section eyebrow / label */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-xs font-bold tracking-widest uppercase text-brand-red mb-4;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block w-6 h-0.5 bg-brand-red rounded-full;
+  }
+
+  /* Display heading */
+  .display-title {
+    @apply font-display font-bold text-charcoal leading-tight tracking-tight;
+    font-size: clamp(28px, 4vw, 48px);
+    letter-spacing: -0.5px;
+  }
+
+  /* Section description */
+  .section-desc {
+    @apply text-lg text-mist max-w-xl leading-relaxed;
+  }
+
+  /* Tag / badge */
+  .tag {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-pill text-xs font-semibold tracking-wide uppercase;
+  }
+  .tag-red   { @apply bg-brand-red-light text-brand-red; }
+  .tag-green { @apply bg-brand-green-light text-brand-green; }
+  .tag-brown { @apply bg-brand-brown-light text-brand-brown; }
+  .tag-gold  { @apply bg-brand-gold-light text-brand-gold; }
+
+  /* Primary CTA button */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-8 py-4 rounded-pill bg-brand-red text-white font-semibold text-sm
+           transition-all duration-200 shadow-red-glow
+           hover:bg-brand-red-muted hover:shadow-red-glow-hover hover:-translate-y-0.5;
+  }
+
+  /* Ghost / outline button */
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-8 py-4 rounded-pill border border-cloud text-mist font-medium text-sm
+           transition-all duration-200
+           hover:border-cloud hover:bg-cream-dark hover:text-ink hover:-translate-y-0.5;
+  }
+
+  /* Ghost on dark bg */
+  .btn-ghost-dark {
+    @apply inline-flex items-center gap-2 px-8 py-4 rounded-pill font-medium text-sm
+           bg-white/10 border border-white/20 text-white/80 backdrop-blur-sm
+           transition-all duration-200
+           hover:bg-white/[0.15] hover:border-white/30 hover:-translate-y-0.5;
+  }
+
+  /* Card base */
+  .card {
+    @apply bg-white rounded-card border border-cloud shadow-card
+           transition-all duration-300 ease-smooth
+           hover:-translate-y-1.5 hover:shadow-card-hover;
+  }
+
+  /* Grain texture overlay pseudo-element */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.4;
+  }
+}
+
+/* ── INLINE KEYFRAMES needed by JS components ────────────── */
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30%            { transform: translateY(-6px); opacity: 1; }
+}
+
+/* ── ANIMATIONS ─────────────────────────────────────────── */
+@layer utilities {
+  /* Marquee pause on hover */
+  .marquee-track:hover { animation-play-state: paused; }
+
+  /* Smooth image render */
+  .img-smooth {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+
+  /* Gradient text */
+  .text-gradient-red {
+    background: linear-gradient(135deg, var(--red), #FF6B6B);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-green {
+    background: linear-gradient(135deg, var(--green), #4ADE80);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

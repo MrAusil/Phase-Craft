@@ -14,23 +14,12 @@ export default function Loading() {
         </div>
         {/* Loading bar */}
         <div className="w-40 h-1 bg-cream-dark rounded-full overflow-hidden">
-          <div
-            className="h-full bg-brand-red rounded-full"
-            style={{
-              animation: "loading-bar 1.5s ease-in-out infinite",
-              width: "40%",
-            }}
-          />
+          <div className="h-full bg-brand-red rounded-full w-[40%] animate-loading-bar" />
         </div>
         <p className="text-[13px] text-mist font-medium">Loading...</p>
       </div>
 
-      <style jsx>{`
-        @keyframes loading-bar {
-          0%   { transform: translateX(-200%); }
-          100% { transform: translateX(400%); }
-        }
-      `}</style>
+
     </div>
   );
 }

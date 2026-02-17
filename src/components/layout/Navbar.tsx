@@ -15,19 +15,19 @@ import { navItems } from "@/data";
 
 // Dropdown mega menu data
 const brandsMenu = [
-  { label: "MAGGI",    href: "/brands/maggi",    emoji: "🍜" },
-  { label: "KitKat",   href: "/brands/kitkat",   emoji: "🍫" },
-  { label: "NESCAFÉ",  href: "/brands/nescafe",  emoji: "☕" },
-  { label: "MILO",     href: "/brands/milo",      emoji: "🥤" },
+  { label: "MAGGI", href: "/brands/maggi", emoji: "🍜" },
+  { label: "KitKat", href: "/brands/kitkat", emoji: "🍫" },
+  { label: "NESCAFÉ", href: "/brands/nescafe", emoji: "☕" },
+  { label: "MILO", href: "/brands/milo", emoji: "🥤" },
   { label: "Milkmaid", href: "/brands/milkmaid", emoji: "🥛" },
-  { label: "View All →", href: "/brands",        emoji: "" },
+  { label: "View All →", href: "/brands", emoji: "" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [scrolled,     setScrolled]     = useState(false);
-  const [mobileOpen,   setMobileOpen]   = useState(false);
-  const [brandsOpen,   setBrandsOpen]   = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [brandsOpen, setBrandsOpen] = useState(false);
 
   // ── Scroll listener — switch to frosted glass after 60px
   const handleScroll = useCallback(() => {
@@ -274,7 +274,7 @@ export default function Navbar() {
               <Link
                 href="/ai-assistant"
                 className="btn-primary justify-center"
-                onClick={() => setMobileMenu(false)}
+                onClick={() => setMobileOpen(false)}
               >
                 Try AI Nutrition →
               </Link>
@@ -285,6 +285,3 @@ export default function Navbar() {
     </>
   );
 }
-
-// Suppress unused var warning for setMobileMenu alias
-function setMobileMenu(_: boolean) {}

@@ -47,9 +47,9 @@ const config: Config = {
       // ── FONT SIZES — fluid scale ──────────────────────────
       fontSize: {
         "display-2xl": ["clamp(48px,7vw,88px)", { lineHeight: "1.06", letterSpacing: "-2px" }],
-        "display-xl":  ["clamp(36px,5vw,64px)",  { lineHeight: "1.12", letterSpacing: "-1px" }],
-        "display-lg":  ["clamp(28px,4vw,48px)",  { lineHeight: "1.18", letterSpacing: "-0.5px" }],
-        "display-md":  ["clamp(22px,3vw,36px)",  { lineHeight: "1.22", letterSpacing: "-0.3px" }],
+        "display-xl": ["clamp(36px,5vw,64px)", { lineHeight: "1.12", letterSpacing: "-1px" }],
+        "display-lg": ["clamp(28px,4vw,48px)", { lineHeight: "1.18", letterSpacing: "-0.5px" }],
+        "display-md": ["clamp(22px,3vw,36px)", { lineHeight: "1.22", letterSpacing: "-0.3px" }],
       },
 
       // ── BORDER RADIUS ─────────────────────────────────────
@@ -74,38 +74,43 @@ const config: Config = {
       keyframes: {
         float: {
           "0%, 100%": { transform: "translate(0,0) scale(1)" },
-          "33%":       { transform: "translate(20px,-20px) scale(1.03)" },
-          "66%":       { transform: "translate(-15px,15px) scale(0.97)" },
+          "33%": { transform: "translate(20px,-20px) scale(1.03)" },
+          "66%": { transform: "translate(-15px,15px) scale(0.97)" },
         },
         marquee: {
           from: { transform: "translateX(0)" },
-          to:   { transform: "translateX(-50%)" },
+          to: { transform: "translateX(-50%)" },
         },
         pulse: {
           "0%, 100%": { boxShadow: "0 0 0 3px rgba(212,43,43,0.3)" },
-          "50%":       { boxShadow: "0 0 0 6px rgba(212,43,43,0.1)" },
+          "50%": { boxShadow: "0 0 0 6px rgba(212,43,43,0.1)" },
         },
         typing: {
           "0%, 60%, 100%": { transform: "translateY(0)", opacity: "0.4" },
-          "30%":            { transform: "translateY(-6px)", opacity: "1" },
+          "30%": { transform: "translateY(-6px)", opacity: "1" },
         },
         scrollDown: {
-          "0%":   { transform: "scaleY(0)", transformOrigin: "top", opacity: "0" },
-          "50%":  { transform: "scaleY(1)", transformOrigin: "top", opacity: "1" },
-          "51%":  { transformOrigin: "bottom" },
+          "0%": { transform: "scaleY(0)", transformOrigin: "top", opacity: "0" },
+          "50%": { transform: "scaleY(1)", transformOrigin: "top", opacity: "1" },
+          "51%": { transformOrigin: "bottom" },
           "100%": { transform: "scaleY(0)", transformOrigin: "bottom", opacity: "0" },
+        },
+        "loading-bar": {
+          "0%": { transform: "translateX(-200%)" },
+          "100%": { transform: "translateX(400%)" },
         },
       },
       animation: {
-        float:       "float 8s ease-in-out infinite",
-        "float-2":   "float 8s ease-in-out -3s infinite",
-        "float-3":   "float 8s ease-in-out -5s infinite",
-        marquee:     "marquee 32s linear infinite",
-        pulse:       "pulse 2s ease-in-out infinite",
-        "typing-1":  "typing 1.2s ease-in-out infinite",
-        "typing-2":  "typing 1.2s ease-in-out 0.2s infinite",
-        "typing-3":  "typing 1.2s ease-in-out 0.4s infinite",
-        "scroll-down":"scrollDown 1.5s ease-in-out infinite",
+        float: "float 8s ease-in-out infinite",
+        "float-2": "float 8s ease-in-out -3s infinite",
+        "float-3": "float 8s ease-in-out -5s infinite",
+        marquee: "marquee 32s linear infinite",
+        pulse: "pulse 2s ease-in-out infinite",
+        "typing-1": "typing 1.2s ease-in-out infinite",
+        "typing-2": "typing 1.2s ease-in-out 0.2s infinite",
+        "typing-3": "typing 1.2s ease-in-out 0.4s infinite",
+        "scroll-down": "scrollDown 1.5s ease-in-out infinite",
+        "loading-bar": "loading-bar 1.5s ease-in-out infinite",
       },
 
       // ── SPACING ───────────────────────────────────────────
